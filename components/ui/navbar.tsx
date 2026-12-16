@@ -7,13 +7,14 @@ import { Button } from "./button";
 import { 
   Menu, X, ChevronDown, Activity, Database, 
   Smartphone, Globe, ArrowRight, ShieldCheck, Sparkles,
-  Star, MessageSquare, FlaskConical, Stethoscope
+  Star, MessageSquare, FlaskConical, Stethoscope, Layers
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { useTheme } from "next-themes";
 import { usePathname } from 'next/navigation';
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { getCorporateAppsHref } from "@/lib/apps-catalog";
 
 const servicesDropdown = [
   {
@@ -67,14 +68,38 @@ const servicesDropdown = [
   }
 ];
 
+const appsDropdown = [
+  {
+    title: "All Apps & Catalogue",
+    description: "Browse mobile & web apps with store compliance pages.",
+    href: getCorporateAppsHref(""),
+    icon: Layers,
+  },
+  {
+    title: "Mobile Apps",
+    description: "RH PDF Manager Pro (Live), HabitPet & upcoming store releases.",
+    href: getCorporateAppsHref("?type=mobile"),
+    icon: Smartphone,
+  },
+  {
+    title: "Web Applications",
+    description: "RH Core (HSMS/LIS) & RH QMS clinical queue platform.",
+    href: getCorporateAppsHref("?type=web"),
+    icon: Globe,
+  },
+];
+
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileAppsOpen, setMobileAppsOpen] = useState(false);
   const [servicesHovered, setServicesHovered] = useState(false);
+  const [appsHovered, setAppsHovered] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { theme } = useTheme();
   const pathname = usePathname();
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const appsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -98,6 +123,7 @@ export function Navbar() {
   useEffect(() => {
     setMobileMenuOpen(false);
     setServicesHovered(false);
+    setAppsHovered(false);
   }, [pathname]);
 
   const handleMouseEnter = () => {
@@ -112,6 +138,21 @@ export function Navbar() {
       setServicesHovered(false);
     }, 150);
   };
+
+  const handleAppsEnter = () => {
+    if (appsTimeoutRef.current) {
+      clearTimeout(appsTimeoutRef.current);
+    }
+    setAppsHovered(true);
+  };
+
+  const handleAppsLeave = () => {
+    appsTimeoutRef.current = setTimeout(() => {
+      setAppsHovered(false);
+    }, 150);
+  };
+
+  const isAppsActive = pathname === "/apps" || pathname?.startsWith("/apps/");
 
   const isServicesActive = 
     pathname === "/services" || 
@@ -242,6 +283,89 @@ export function Navbar() {
                           className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
                         >
                           Guwahati Engineering Hub &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Apps Dropdown Trigger */}
+            <div 
+              className="relative"
+              onMouseEnter={handleAppsEnter}
+              onMouseLeave={handleAppsLeave}
+            >
+              <button
+                className={cn(
+                  "px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5",
+                  isAppsActive || appsHovered
+                    ? "text-foreground bg-secondary font-bold" 
+                    : "text-muted-foreground hover:text-foreground hover:bg-secondary/60 font-medium"
+                )}
+                aria-expanded={appsHovered}
+              >
+                <span>Apps</span>
+                <ChevronDown className={cn(
+                  "w-3.5 h-3.5 transition-transform duration-200",
+                  appsHovered ? "rotate-180 text-primary" : "text-muted-foreground"
+                )} />
+              </button>
+
+              <AnimatePresence>
+                {appsHovered && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                    transition={{ duration: 0.18 }}
+                    className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[380px] pointer-events-auto"
+                  >
+                    <div className="rounded-2xl glass-card dark:glass-card-dark border border-border/80 shadow-2xl p-4 bg-background/95 backdrop-blur-xl">
+                      <div className="px-3 py-2 border-b border-border/50 mb-2 flex items-center justify-between">
+                        <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
+                          RH Dynamics App Hub
+                        </span>
+                        <span className="text-[11px] font-mono text-primary font-bold">
+                          Store Catalogue
+                        </span>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        {appsDropdown.map((item) => (
+                          <Link
+                            key={item.title}
+                            href={item.href}
+                            className="p-3 rounded-xl hover:bg-secondary/70 transition-colors flex items-start gap-3 group/item border border-transparent hover:border-border/40"
+                          >
+                            <div className="p-2 rounded-lg bg-secondary text-primary group-hover/item:bg-primary group-hover/item:text-primary-foreground transition-colors shrink-0 mt-0.5">
+                              <item.icon className="w-4 h-4" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <span className="text-sm font-bold font-heading text-foreground group-hover/item:text-primary transition-colors block">
+                                {item.title}
+                              </span>
+                              <p className="text-xs text-muted-foreground font-normal leading-relaxed mt-0.5">
+                                {item.description}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+
+                      <div className="mt-3 pt-2.5 border-t border-border/50 px-2 flex items-center justify-between gap-2 text-xs font-mono">
+                        <Link
+                          href={getCorporateAppsHref("/pdf-manager-pro")}
+                          className="text-primary hover:underline font-bold truncate"
+                        >
+                          RH PDF Manager Pro &rarr;
+                        </Link>
+                        <Link
+                          href={getCorporateAppsHref("/habitpet")}
+                          className="text-muted-foreground hover:text-foreground transition-colors truncate"
+                        >
+                          HabitPet &rarr;
                         </Link>
                       </div>
                     </div>
@@ -398,6 +522,59 @@ export function Navbar() {
                       >
                         &rarr; View All Services &amp; Scope
                       </Link>
+                    </div>
+                  )}
+                </div>
+
+                {/* Mobile Collapsible Apps Catalogue */}
+                <div className="border-b border-border/50 pb-3">
+                  <button
+                    onClick={() => setMobileAppsOpen(!mobileAppsOpen)}
+                    className="w-full flex items-center justify-between text-xl font-heading font-black text-foreground"
+                  >
+                    <span>Apps Catalogue</span>
+                    <ChevronDown className={cn(
+                      "w-5 h-5 transition-transform text-muted-foreground",
+                      mobileAppsOpen ? "rotate-180 text-primary" : ""
+                    )} />
+                  </button>
+
+                  {mobileAppsOpen && (
+                    <div className="mt-4 space-y-2 pl-2">
+                      {appsDropdown.map((item) => (
+                        <Link
+                          key={item.title}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="p-3 rounded-xl bg-secondary/30 border border-border/40 flex items-center gap-3 block"
+                        >
+                          <item.icon className="w-4 h-4 text-primary shrink-0" />
+                          <div>
+                            <span className="text-sm font-bold text-foreground block font-heading">
+                              {item.title}
+                            </span>
+                            <span className="text-xs text-muted-foreground font-normal line-clamp-1 mt-0.5">
+                              {item.description}
+                            </span>
+                          </div>
+                        </Link>
+                      ))}
+                      <div className="flex items-center gap-4 pt-2 pl-1 text-xs font-mono font-bold">
+                        <Link
+                          href={getCorporateAppsHref("/pdf-manager-pro")}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="text-primary"
+                        >
+                          RH PDF Manager Pro &rarr;
+                        </Link>
+                        <Link
+                          href={getCorporateAppsHref("/habitpet")}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="text-muted-foreground hover:text-foreground"
+                        >
+                          HabitPet &rarr;
+                        </Link>
+                      </div>
                     </div>
                   )}
                 </div>

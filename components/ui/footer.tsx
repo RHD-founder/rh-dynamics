@@ -5,6 +5,7 @@ import {
   Mail, Phone, MapPin, ShieldCheck, Server, 
   CheckCircle2, ArrowUpRight 
 } from "lucide-react";
+import { getCorporateAppsHref } from "@/lib/apps-catalog";
 
 export function Footer() {
   return (
@@ -150,6 +151,24 @@ export function Footer() {
               <li>
                 <Link href="/services" className="text-muted-foreground hover:text-foreground transition-colors flex items-center justify-between group">
                   <span>All Services &amp; Scope</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
+              <li className="pt-2 border-t border-border/40">
+                <Link href={getCorporateAppsHref("")} className="text-primary hover:underline transition-colors flex items-center justify-between group font-semibold">
+                  <span>Apps Catalogue (All)</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
+              <li>
+                <Link href={getCorporateAppsHref("?type=mobile")} className="text-muted-foreground hover:text-foreground transition-colors flex items-center justify-between group">
+                  <span>Mobile Apps Hub</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
+              <li>
+                <Link href={getCorporateAppsHref("?type=web")} className="text-muted-foreground hover:text-foreground transition-colors flex items-center justify-between group">
+                  <span>Web Applications Hub</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </Link>
               </li>

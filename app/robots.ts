@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/seo-command"],
+        disallow: ["/api/", "/seo-command", "/apps"],
       },
       {
         userAgent: [
@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
           "Applebot",
         ],
         allow: "/",
-        disallow: ["/api/", "/seo-command"],
+        disallow: ["/api/", "/seo-command", "/apps"],
       },
     ],
     sitemap: "https://rhdynamics.in/sitemap.xml",
