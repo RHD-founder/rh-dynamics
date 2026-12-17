@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HelpCircle, Mail, Phone, ShieldCheck } from "lucide-react";
 import { AppComplianceLayout } from "@/components/apps/app-compliance-layout";
-import { APPS_SUBDOMAIN_URL, getAllAppSlugs, getAppBySlug } from "@/lib/apps-catalog";
+import { APPS_PUBLIC_BASE_URL, getAllAppSlugs, getAppBySlug } from "@/lib/apps-catalog";
 
 export function generateStaticParams() {
   return getAllAppSlugs().map((slug) => ({ slug }));
@@ -21,7 +21,7 @@ export async function generateMetadata({
     title: `Support & FAQs — ${app.name}`,
     description: `Official developer support channels, troubleshooting checklist, and FAQs for ${app.name}.`,
     alternates: {
-      canonical: `${APPS_SUBDOMAIN_URL}/${app.slug}/support`,
+      canonical: `${APPS_PUBLIC_BASE_URL}/${app.slug}/support`,
     },
   };
 }

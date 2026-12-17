@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { AppsFooter } from "@/components/apps/apps-footer";
 import { AppsNavbar } from "@/components/apps/apps-navbar";
-import { APPS_SUBDOMAIN_URL } from "@/lib/apps-catalog";
+import {
+  APPS_PUBLIC_BASE_URL,
+  APPS_SUBDOMAIN_URL,
+  IS_APPS_SUBDOMAIN_LIVE,
+  MAIN_SITE_URL,
+} from "@/lib/apps-catalog";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(APPS_SUBDOMAIN_URL),
+  metadataBase: new URL(IS_APPS_SUBDOMAIN_LIVE ? APPS_SUBDOMAIN_URL : MAIN_SITE_URL),
   title: {
     default: "RH Dynamics Apps | Official Mobile & Web App Catalogue",
     template: "%s | RH Dynamics Apps",
@@ -15,7 +20,7 @@ export const metadata: Metadata = {
     title: "RH Dynamics Apps | Official Mobile & Web App Catalogue",
     description:
       "Explore official mobile and web software engineered by RH Dynamics along with verified store privacy policies, data safety disclosures, and support documentation.",
-    url: APPS_SUBDOMAIN_URL,
+    url: APPS_PUBLIC_BASE_URL,
     siteName: "RH Dynamics Apps",
     locale: "en_IN",
     type: "website",

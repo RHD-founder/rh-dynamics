@@ -1,8 +1,52 @@
 import type { MetadataRoute } from "next";
+import { APPS_CATALOG, IS_APPS_SUBDOMAIN_LIVE } from "@/lib/apps-catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://rhdynamics.in";
   const now = new Date();
+
+  const appEntries: MetadataRoute.Sitemap = IS_APPS_SUBDOMAIN_LIVE
+    ? []
+    : [
+        {
+          url: `${baseUrl}/apps`,
+          lastModified: now,
+          changeFrequency: "weekly",
+          priority: 0.9,
+        },
+        ...APPS_CATALOG.flatMap((app): MetadataRoute.Sitemap => [
+          {
+            url: `${baseUrl}/apps/${app.slug}`,
+            lastModified: now,
+            changeFrequency: "weekly",
+            priority: 0.85,
+          },
+          {
+            url: `${baseUrl}/apps/${app.slug}/privacy-policy`,
+            lastModified: now,
+            changeFrequency: "monthly",
+            priority: 0.7,
+          },
+          {
+            url: `${baseUrl}/apps/${app.slug}/terms`,
+            lastModified: now,
+            changeFrequency: "monthly",
+            priority: 0.6,
+          },
+          {
+            url: `${baseUrl}/apps/${app.slug}/data-usage`,
+            lastModified: now,
+            changeFrequency: "monthly",
+            priority: 0.7,
+          },
+          {
+            url: `${baseUrl}/apps/${app.slug}/support`,
+            lastModified: now,
+            changeFrequency: "monthly",
+            priority: 0.6,
+          },
+        ]),
+      ];
 
   return [
     {
@@ -184,5 +228,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    ...appEntries,
   ];
 }

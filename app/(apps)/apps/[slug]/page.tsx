@@ -18,7 +18,9 @@ import { AppIcon } from "@/components/apps/app-icon";
 import { AppLink } from "@/components/apps/app-link";
 import { CopyUrlButton } from "@/components/apps/copy-url-button";
 import {
-  APPS_SUBDOMAIN_URL,
+  APPS_ADS_TXT_URL,
+  APPS_PUBLIC_BASE_URL,
+  IS_APPS_SUBDOMAIN_LIVE,
   MAIN_SITE_URL,
   getAllAppSlugs,
   getAppBySlug,
@@ -49,7 +51,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${app.name} — App Overview & Store Compliance`,
       description: app.shortDescription,
-      url: `${APPS_SUBDOMAIN_URL}/${app.slug}`,
+      url: `${APPS_PUBLIC_BASE_URL}/${app.slug}`,
       ...(app.iconImage
         ? {
             images: [
@@ -64,7 +66,7 @@ export async function generateMetadata({
         : {}),
     },
     alternates: {
-      canonical: `${APPS_SUBDOMAIN_URL}/${app.slug}`,
+      canonical: `${APPS_PUBLIC_BASE_URL}/${app.slug}`,
     },
   };
 }
@@ -86,28 +88,28 @@ export default async function AppOverviewPage({
       title: "Privacy Policy",
       description: "Official store-ready privacy policy & data handling statement.",
       path: `/${app.slug}/privacy-policy`,
-      url: `${APPS_SUBDOMAIN_URL}/${app.slug}/privacy-policy`,
+      url: `${APPS_PUBLIC_BASE_URL}/${app.slug}/privacy-policy`,
       icon: Lock,
     },
     {
       title: "Terms & Conditions",
       description: "License terms, usage guidelines, and legal disclaimers.",
       path: `/${app.slug}/terms`,
-      url: `${APPS_SUBDOMAIN_URL}/${app.slug}/terms`,
+      url: `${APPS_PUBLIC_BASE_URL}/${app.slug}/terms`,
       icon: FileCheck2,
     },
     {
       title: "Data Usage & Deletion",
       description: "Google Play Data Safety declarations, permissions & deletion guide.",
       path: `/${app.slug}/data-usage`,
-      url: `${APPS_SUBDOMAIN_URL}/${app.slug}/data-usage`,
+      url: `${APPS_PUBLIC_BASE_URL}/${app.slug}/data-usage`,
       icon: Database,
     },
     {
       title: "App Support & FAQs",
       description: "Developer contact channels, SLA, and troubleshooting FAQs.",
       path: `/${app.slug}/support`,
-      url: `${APPS_SUBDOMAIN_URL}/${app.slug}/support`,
+      url: `${APPS_PUBLIC_BASE_URL}/${app.slug}/support`,
       icon: HelpCircle,
     },
   ];
@@ -451,7 +453,11 @@ export default async function AppOverviewPage({
               Store Listing &amp; Compliance URLs
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Ready-to-paste public URLs hosted on <code className="text-foreground font-mono">app.rhdynamics.in</code> for store submission forms.
+              Ready-to-paste public URLs hosted on{" "}
+              <code className="text-foreground font-mono">
+                {IS_APPS_SUBDOMAIN_LIVE ? "app.rhdynamics.in" : "rhdynamics.in/apps"}
+              </code>{" "}
+              for store submission forms.
             </p>
           </div>
 
@@ -502,11 +508,11 @@ export default async function AppOverviewPage({
                   AdMob app-ads.txt Verification URL
                 </span>
                 <span className="text-xs font-mono text-muted-foreground break-all">
-                  {APPS_SUBDOMAIN_URL}/app-ads.txt
+                  {APPS_ADS_TXT_URL}
                 </span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                <CopyUrlButton url={`${APPS_SUBDOMAIN_URL}/app-ads.txt`} label="Copy app-ads.txt" />
+                <CopyUrlButton url={APPS_ADS_TXT_URL} label="Copy app-ads.txt" />
                 <a
                   href="/app-ads.txt"
                   target="_blank"

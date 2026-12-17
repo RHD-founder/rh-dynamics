@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { AppComplianceLayout } from "@/components/apps/app-compliance-layout";
 import { PolicySectionList } from "@/components/apps/policy-section-list";
-import { APPS_SUBDOMAIN_URL, getAllAppSlugs, getAppBySlug } from "@/lib/apps-catalog";
+import { APPS_PUBLIC_BASE_URL, getAllAppSlugs, getAppBySlug } from "@/lib/apps-catalog";
 
 export function generateStaticParams() {
   return getAllAppSlugs().map((slug) => ({ slug }));
@@ -22,7 +22,7 @@ export async function generateMetadata({
     title: `Privacy Policy — ${app.name}`,
     description: `Official store Privacy Policy and data protection notice for ${app.name} by RHD Software Solutions LLP.`,
     alternates: {
-      canonical: `${APPS_SUBDOMAIN_URL}/${app.slug}/privacy-policy`,
+      canonical: `${APPS_PUBLIC_BASE_URL}/${app.slug}/privacy-policy`,
     },
   };
 }

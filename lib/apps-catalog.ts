@@ -98,6 +98,14 @@ export interface AppCatalogItem {
 
 export const APPS_SUBDOMAIN_URL = "https://app.rhdynamics.in";
 export const MAIN_SITE_URL = "https://rhdynamics.in";
+export const IS_APPS_SUBDOMAIN_LIVE =
+  process.env.NEXT_PUBLIC_APPS_SUBDOMAIN_LIVE === "true";
+export const APPS_PUBLIC_BASE_URL = IS_APPS_SUBDOMAIN_LIVE
+  ? APPS_SUBDOMAIN_URL
+  : `${MAIN_SITE_URL}/apps`;
+export const APPS_ADS_TXT_URL = IS_APPS_SUBDOMAIN_LIVE
+  ? `${APPS_SUBDOMAIN_URL}/app-ads.txt`
+  : `${MAIN_SITE_URL}/app-ads.txt`;
 
 export const APPS_CATALOG: AppCatalogItem[] = [
   {
@@ -334,7 +342,7 @@ export const APPS_CATALOG: AppCatalogItem[] = [
     type: "mobile",
     category: "Lifestyle & Habits",
     platforms: ["Android"],
-    status: "Coming Soon",
+    status: "Live",
     version: "v1.0 Android",
     effectiveDate: "16 December 2026",
     iconKey: "heart-pulse",
@@ -525,7 +533,7 @@ export const APPS_CATALOG: AppCatalogItem[] = [
         ],
         bullets: [
           "Email: support@rhdynamics.in",
-          "Website: https://app.rhdynamics.in/habitpet",
+          `Website: ${APPS_PUBLIC_BASE_URL}/habitpet`,
         ],
       },
     ],
@@ -605,7 +613,7 @@ export const APPS_CATALOG: AppCatalogItem[] = [
         bullets: [
           "Publisher: RH Dynamics (RHD Software Solutions LLP)",
           "Email: support@rhdynamics.in",
-          "Website: https://app.rhdynamics.in/habitpet",
+          `Website: ${APPS_PUBLIC_BASE_URL}/habitpet`,
         ],
       },
     ],
@@ -670,7 +678,7 @@ export const APPS_CATALOG: AppCatalogItem[] = [
       {
         question: "How do I contact support or report an issue?",
         answer:
-          "Email support@rhdynamics.in with your Android version, device model, and details, or check https://app.rhdynamics.in/habitpet.",
+          `Email support@rhdynamics.in with your Android version, device model, and details, or check ${APPS_PUBLIC_BASE_URL}/habitpet.`,
       },
     ],
     supportEmail: "support@rhdynamics.in",

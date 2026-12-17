@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Database, Lock } from "lucide-react";
 import { AppComplianceLayout } from "@/components/apps/app-compliance-layout";
 import { PolicySectionList } from "@/components/apps/policy-section-list";
-import { APPS_SUBDOMAIN_URL, getAllAppSlugs, getAppBySlug } from "@/lib/apps-catalog";
+import { APPS_PUBLIC_BASE_URL, getAllAppSlugs, getAppBySlug } from "@/lib/apps-catalog";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -23,7 +23,7 @@ export async function generateMetadata({
     title: `Data Usage, Safety & Deletion — ${app.name}`,
     description: `Google Play Data Safety disclosure, device permission rationale, and data deletion instructions for ${app.name}.`,
     alternates: {
-      canonical: `${APPS_SUBDOMAIN_URL}/${app.slug}/data-usage`,
+      canonical: `${APPS_PUBLIC_BASE_URL}/${app.slug}/data-usage`,
     },
   };
 }

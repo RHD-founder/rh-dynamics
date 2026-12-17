@@ -1,12 +1,21 @@
 import type { MetadataRoute } from "next";
+import { IS_APPS_SUBDOMAIN_LIVE } from "@/lib/apps-catalog";
 
 export default function robots(): MetadataRoute.Robots {
+  const disallowPaths = IS_APPS_SUBDOMAIN_LIVE
+    ? ["/api/", "/seo-command", "/apps"]
+    : ["/api/", "/seo-command"];
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/api/", "/seo-command", "/apps"],
+        allow: ["/", "/app-ads.txt"],
+        disallow: disallowPaths,
+      },
+      {
+        userAgent: ["Google-adstxt", "Mediapartners-Google"],
+        allow: ["/", "/app-ads.txt"],
       },
       {
         userAgent: [
@@ -20,7 +29,7 @@ export default function robots(): MetadataRoute.Robots {
           "Applebot",
         ],
         allow: "/",
-        disallow: ["/api/", "/seo-command", "/apps"],
+        disallow: disallowPaths,
       },
     ],
     sitemap: "https://rhdynamics.in/sitemap.xml",

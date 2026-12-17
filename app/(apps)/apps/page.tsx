@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { AppsDirectoryClient } from "@/components/apps/apps-directory-client";
-import { APPS_SUBDOMAIN_URL } from "@/lib/apps-catalog";
+import { APPS_PUBLIC_BASE_URL } from "@/lib/apps-catalog";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: APPS_SUBDOMAIN_URL,
+    canonical: APPS_PUBLIC_BASE_URL,
   },
 };
 
